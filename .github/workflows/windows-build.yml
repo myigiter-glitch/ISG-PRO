@@ -1,0 +1,44 @@
+name: ISG PRO Windows Kurulum Dosyasi
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Kaynak kodu al
+        uses: actions/checkout@v4
+
+      - name: Python hazirla (yalnizca derleme sunucusunda)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: PyInstaller kur
+        run: python -m pip install --upgrade pip pyinstaller
+
+      - name: Windows EXE olustur
+        run: pyinstaller --noconfirm --clean --onefile --windowed --name ISG_PRO ISG_PRO_Masaustu_v3_Kapsamli.py
+
+      - name: Inno Setup kur
+        run: choco install innosetup --yes --no-progress
+
+      - name: Kurulum dosyasini olustur
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path installer | Out-Null
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "ISG_PRO_Kurulum.iss"
+          if (!(Test-Path "installer\ISG_PRO_Kurulum.exe")) {
+            throw "Kurulum dosyasi olusturulamadi."
+          }
+
+      - name: Kurulum dosyasini indirilebilir yap
+        uses: actions/upload-artifact@v4
+        with:
+          name: ISG_PRO_Windows_Kurulum
+          path: installer/ISG_PRO_Kurulum.exe
+          if-no-files-found: error
+          retention-days: 14

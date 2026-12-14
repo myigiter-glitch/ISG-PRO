@@ -1,0 +1,30 @@
+ISG PRO - PYTHON KURMADAN WINDOWS KURULUM DOSYASI OLUSTURMA
+
+Bu paket, Windows kurulum dosyasini GitHub'in bulut Windows bilgisayarinda derlemek icin hazirlandi.
+Kendi bilgisayariniza Python kurmaniz gerekmez. GitHub hesabi ve internet baglantisi gerekir.
+
+ADIMLAR
+
+1. https://github.com adresinden ucretsiz hesap acin veya mevcut hesabiniza girin.
+2. Sag ustteki + simgesinden "New repository" secin.
+3. Repository name alanina ISG-PRO yazin. Public veya Private secilebilir; tercihen Private secin.
+4. "Create repository" dugmesine basin.
+5. Bu ZIP dosyasini bilgisayarinizda bir klasore cikartin.
+6. GitHub'daki bos deponuzda "uploading an existing file" secenegini acin.
+7. Klasorun ICINDEKI tum dosya ve klasorleri yukleyin. .github klasorunun da yuklendiginden emin olun.
+   Onemli: .github/workflows/windows-build.yml yolu aynen korunmalidir.
+8. "Commit changes" dugmesine basin.
+9. Depoda "Actions" sekmesine girin. "ISG PRO Windows Kurulum Dosyasi" calismasini goreceksiniz.
+10. Calisma tamamlaninca (yesil tik) calismanin sayfasini acin.
+11. Sayfanin altindaki Artifacts bolumunden "ISG_PRO_Windows_Kurulum" dosyasini indirin.
+12. Indirdiginiz ZIP'i cikartin. Icinden ISG_PRO_Kurulum.exe cikar.
+13. ISG_PRO_Kurulum.exe dosyasina cift tiklayip kurulumu tamamlayin.
+
+NOTLAR
+- Derleme GitHub'in Windows sunucusunda yapilir; sizin bilgisayarinizda Python gerekmez.
+- GitHub Actions calismasi hata verirse kirmizi isaretli calismayi acip hata kaydini paylasin.
+- Bu yontem, kaynak kodunu GitHub deponuza yukler. Depoyu Private tutmanizi oneririz.
+- Bu paket hazir bir EXE icermez; bulut ortaminda EXE ve Setup olusturacak tarifleri icerir.
+- Windows SmartScreen imzasiz kurulum dosyasi icin uyari gosterebilir.
+- Mevcut uygulama prototiptir. Gercek personel/saglik verileriyle kullanmadan once rol bazli yetki,
+  sifreleme, islem kaydi ve guvenli yedekleme tamamlanip test edilmelidir.
